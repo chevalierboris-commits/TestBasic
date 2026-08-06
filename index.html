@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Horloge Test</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1e1e28">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    height: 100%;
+    background: #1e1e28;
+    color: #fff;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .clock {
+    text-align: center;
+  }
+  #time {
+    font-size: 18vw;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.02em;
+  }
+  #date {
+    margin-top: 1rem;
+    font-size: 5vw;
+    color: #9a9ab0;
+    text-transform: capitalize;
+  }
+  @media (min-width: 600px) {
+    #time { font-size: 6rem; }
+    #date { font-size: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+  <div class="clock">
+    <div id="time">--:--:--</div>
+    <div id="date">--</div>
+  </div>
+
+<script>
+  function pad(n) { return n.toString().padStart(2, '0'); }
+
+  function updateClock() {
+    const now = new Date();
+    const h = pad(now.getHours());
+    const m = pad(now.getMinutes());
+    const s = pad(now.getSeconds());
+    document.getElementById('time').textContent = `${h}:${m}:${s}`;
+
+    const dateStr = now.toLocaleDateString('fr-FR', {
+      weekday: 'long',
+      day: 'numeric',
+      month: 'long'
+    });
+    document.getElementById('date').textContent = dateStr;
+  }
+
+  updateClock();
+  setInterval(updateClock, 1000);
+
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('sw.js');
+    });
+  }
+</script>
+</body>
+</html>
